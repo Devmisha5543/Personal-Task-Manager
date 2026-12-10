@@ -9,11 +9,46 @@
     <header>
         <h1>Task Manager</h1>
         <img src="/task-manager/assets/resized.png" width="100" height="100" alt="Logo">
-            <a href="Dashboard">Dashboard</a>
-            <a href="mytask">My Task</a>
-            <a href="catagories">Catagories</a>
-            <a href="about">About</a>
+           <ul>
+            <li><a href="dashboard">Dashboard</a></li>
+            <li><a href="tasks">My Task</a></li>
+            <li><a href="categories">Categories</a></li>
+            <li><a href="about">About</a></li>
+           </ul> 
         </nav>
     </header>
+    <main>
+        <section id="dashboard">
+            <ol>
+                <li>Total Tasks: 5</li>
+                <li>Completed Tasks: 3</li>
+                <li>Pending Tasks: 2</li>
+                <li>Overdue Tasks: 1</li>
+            </ol>
+        </section>
+        <form>
+            <label for="task">Add New Task:</label>
+            <input type="text" id="task" name="task">
+            <label for="description">Description:</label>
+            <input type="text" id="description" name="description">
+            <label for="due-date">Due Date:</label>
+            <input type="date" id="due-date" name="due-date">
+            <label for="Priority">Priority:</label>
+            <select id="priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+            <label for="category">Category:</label>
+            <select id="category" name="category">
+                <option value="personal">Personal</option>
+                <option value="work">Work</option>
+                <option value="Health">Health</option>
+                <option value="other">Other</option>
+            </select>
+            <button type="submit">Submit Task</button>
+        </form>
+    
+    </main>
 </body>
-</html>
+</html> <a href="m
