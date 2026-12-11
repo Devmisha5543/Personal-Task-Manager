@@ -7,36 +7,51 @@
 </head>
 <body>
     <header>
-        <h1>Task Manager</h1>
-        <img src="/task-manager/assets/resized.png" width="100" height="100" alt="Logo">
+        
+                <img src="assets/images/logo.png" width="100" height="100" alt="Logo">
+                <h1>Task Manager</h1>
+            
+                
+                <img src="assets//images/profile.jpeg" width="48" height="48" alt="profile pic">
+                <p>Random Person</p>
+           
+        
+        <nav>
+        
            <ul>
-            <li><a href="dashboard">Dashboard</a></li>
-            <li><a href="tasks">My Task</a></li>
-            <li><a href="categories">Categories</a></li>
-            <li><a href="about">About</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#tasks">My Task</a></li>
+            <li><a href="#category">Categories</a></li>
+            <li><a href="#about">About</a></li>
            </ul> 
         </nav>
     </header>
     <main>
         <section id="dashboard">
+            <h2>Dashboard Overview</h2>
             <ol>
                 <li>Total Tasks: 5</li>
                 <li>Completed Tasks: 3</li>
-                <li>Pending Tasks: 2</li>
+                <li>Pending Tasks: 1</li>
                 <li>Overdue Tasks: 1</li>
             </ol>
         </section>
+        <section id="add-task">
+            
+       
         <form>
-            <label for="task">Add New Task:</label>
+            <fieldset>
+            <legend><strong>Add New Task </strong></legend>
+            <label for="task">Task Title:</label>
             <input type="text" id="task" name="task">
             <br><br>
             <label for="description">Description:</label>
-            <input type="text" id="description" name="description">
+            <textarea  id="description" name="description"></textarea>
             <br><br>
             <label for="due-date">Due Date:</label>
             <input type="date" id="due-date" name="due-date">  
             <br><br>
-            <label for="Priority">Priority:</label>
+            <label for="priority">Priority:</label>
             <select id="priority" name="priority">
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
@@ -48,17 +63,31 @@
                 <option value="personal">Personal</option>
                 <option value="work">Work</option>
                 <option value="Health">Health</option>
+                <option value="education">Education</option>
                 <option value="other">Other</option>
             </select>
+            <label for="status">Status:</label>
+            <select id="status" name="status">
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="in progress">In Progress</option>
+            </select>
+            <br><br>
+            <input type="checkbox" id="reminder" name="reminder">
+            <label for="reminder">Set Reminder</label>
             <br><br>
             <button type="submit">Submit Task</button>
+            </fieldset>
         </form>
+        
         <br>
+        </section>
         <section id="tasks">
-            <caption>My Tasks</caption>
+            
             <br>
 
             <table>
+                <caption><strong>My Tasks</strong></caption>
                 <thead>
                     <tr>
                         <th>Task title</th>
@@ -78,8 +107,11 @@
                         <td>Dec 11, 2026</td>
                         <td>High</td>
                         <td>Personal</td>
-                        <td>In progress</td>
-                        <td><input type="checkbox"></td>
+                        <td>Completed</td>
+                        <td>
+                            <input type="checkbox" checked>
+                            <label for="done">Done</label>
+                        </td>
                         <td>
                             <button type="button">Edit</button>
                             <button type="button">Delete</button>
@@ -91,8 +123,11 @@
                         <td>Dec 12, 2026</td>
                         <td>High</td>
                         <td>Personal</td>
-                        <td>In progress</td>
-                        <td><input type="checkbox"></td>
+                        <td>Completed</td>
+                        <td>
+                            <input type="checkbox" checked>
+                            <label for="done">Done</label>
+                        </td>
                         <td>
                             <button type="button">Edit</button>
                             <button type="button">Delete</button>
@@ -104,8 +139,11 @@
                         <td>Jan 1, 2027</td>
                         <td>Medium</td>
                         <td>Work</td>
-                        <td>In progress</td>
-                        <td><input type="checkbox"></td>
+                        <td>Completed</td>
+                        <td>
+                            <input type="checkbox" checked>
+                            <label for="done">Done</label>
+                        </td>
                         <td>
                             <button type="button">Edit</button>
                             <button type="button">Delete</button>
@@ -114,11 +152,14 @@
                     <tr>
                         <td>Online Jobs</td>
                         <td>Get familiar with how online jobs work and start earnig some money nigga</td>
-                        <td>Jan 2, 2027</td>
+                        <td>Jan 2, 2026</td>
                         <td>Medium</td>
                         <td>Work</td>
-                        <td>In progress</td>
-                        <td><input type="checkbox"></td>
+                        <td>Overdue</td>
+                        <td>
+                            <input type="checkbox">
+                            <label for="done">Done</label>
+                        </td>
                         <td>
                             <button type="button">Edit</button>
                             <button type="button">Delete</button>
@@ -130,8 +171,11 @@
                         <td>Jan 3, 2027</td>
                         <td>High</td>
                         <td>Personal</td>
-                        <td>In progress</td>
-                        <td><input type="checkbox"></td>
+                        <td>Pending</td>
+                        <td>
+                            <input type="checkbox">
+                            <label for="done">Done</label>
+                        </td>
                         <td>
                             <button type="button">Edit</button>
                             <button type="button">Delete</button>
@@ -140,7 +184,7 @@
                 </tbody>
             </table>
         </section>
-        <section id="category">
+        <section id="categories">
             <h2>Task Categories</h2>
             <article>
                 <h3>Personal</h3>
@@ -155,11 +199,48 @@
                 <p>Tasks related to health and well-being.</p>
             </article>
             <article>
+                <h3>Education</h3>
+                <p>Tasks related to learning, studying, or educational activities.</p>
+            </article>
+            <article>
                 <h3>Other</h3>
                 <p>Any other tasks that do not fit into the above categories.</p>
             </article>
         </section>
-    
+        <section id="search-filter">
+            <h2>Search and Filter</h2>
+            <form>
+                <label for="search">Search Tasks:</label>
+                <input type="search" id="search" name="search">
+                <button type="submit">Search</button>
+                <br><br>
+                <label for="filter">Filter by Category:</label>
+                <select id="filter" name="filter">
+                    <option value="all">All</option>
+                    <option value="personal">Personal</option>
+                    <option value="work">Work</option>
+                    <option value="health">Health</option>
+                    <option value="education">Education</option>
+                    <option value="other">Other</option>
+                </select>
+                <label for="state">Filter by Status:</label>
+                <select id="state" name="status"> 
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="in progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                    
+                    
+                </select>
+                <br><br>
+                <button type="submit">Filter</button>
+            </form>
+       </section>
     </main>
+     <footer id="about">
+            <p>&copy; 2023 Task Manager. All rights reserved.</p>
+            <p>Contact Us Email: <a href="mailto:wmsm16@gmail.com">wmsm16@gmail.com</a></p>
+            <p>Developer: Wamisha Sahilu</p>
+        </footer>
 </body>
 </html> 
