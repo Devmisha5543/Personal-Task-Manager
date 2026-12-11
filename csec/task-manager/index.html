@@ -29,13 +29,13 @@
         <form>
             <label for="task">Add New Task:</label>
             <input type="text" id="task" name="task">
-            <br>
+            <br><br>
             <label for="description">Description:</label>
             <input type="text" id="description" name="description">
-            <br>
+            <br><br>
             <label for="due-date">Due Date:</label>
             <input type="date" id="due-date" name="due-date">  
-            <br>
+            <br><br>
             <label for="Priority">Priority:</label>
             <select id="priority" name="priority">
                 <option value="low">Low</option>
@@ -50,9 +50,96 @@
                 <option value="Health">Health</option>
                 <option value="other">Other</option>
             </select>
-            <br>
+            <br><br>
             <button type="submit">Submit Task</button>
         </form>
+        <br>
+        <section id="tasks">
+            <caption>My Tasks</caption>
+            <br>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task title</th>
+                        <th>Short Description</th>
+                        <th>Due date</th>
+                        <th>Priority</th>
+                        <th>Category</th>
+                        <th>Current Status</th>
+                        <th>Done</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Start csec task1</td>
+                        <td>Start working on the csec task given in session on to practice html </td>
+                        <td>Dec 11, 2026</td>
+                        <td>High</td>
+                        <td>Personal</td>
+                        <td>In progress</td>
+                        <td><input type="checkbox"></td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>study romans chapter 6-9</td>
+                        <td>study romnas for the upcoming bible study on Saturday(Sabbath)</td>
+                        <td>Dec 12, 2026</td>
+                        <td>High</td>
+                        <td>Personal</td>
+                        <td>In progress</td>
+                        <td><input type="checkbox"></td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Internship Projects</td>
+                        <td>Start working on projects that solve real world problems and catch the eyes of the recuiters</td>
+                        <td>Jan 1, 2027</td>
+                        <td>Medium</td>
+                        <td>Work</td>
+                        <td>In progress</td>
+                        <td><input type="checkbox"></td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Online Jobs</td>
+                        <td>Get familiar with how online jobs work and start earnig some money nigga</td>
+                        <td>Jan 2, 2027</td>
+                        <td>Medium</td>
+                        <td>Work</td>
+                        <td>In progress</td>
+                        <td><input type="checkbox"></td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Final Preparation</td>
+                        <td>Start studying to get your grades up boy kalhone mebarerachn nw</td>
+                        <td>Jan 3, 2027</td>
+                        <td>High</td>
+                        <td>Personal</td>
+                        <td>In progress</td>
+                        <td><input type="checkbox"></td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
     
     </main>
 </body>
