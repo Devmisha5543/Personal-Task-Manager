@@ -1,0 +1,569 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+:root {
+    --ink: #000000;
+    --muted: #333333;
+    --surface: #ffffff;
+    --page: #ffffff;
+    --line: #eeeeee;
+    --accent: #000000;
+    --accent-dark: #000000;
+    --soft-accent: #ffffff;
+    --shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    --tile-shadow: 0 0.2rem 0.65rem rgba(0, 0, 0, 0.09);
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --radius-sm: 0.45rem;
+    --radius-md: 0.65rem;
+    --radius-lg: 0.9rem;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+img {
+    display: block;
+    max-width: 100%;
+}
+h1, h2, h3, p {
+    margin-top: 0;
+}
+h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+}
+a {
+    color: var(--accent-dark);
+    transition: color 0.2s;
+}
+a:hover, a:focus {
+    color: var(--accent);
+}
+header {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "brand"
+        "profile"
+        "nav";
+    gap: 1rem;
+    padding: 1rem 5%;
+    background: var(--surface);
+    box-shadow: 0 0.2rem 0.65rem rgba(0, 0, 0, 0.08);
+}
+.brand, .profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+.brand {
+    grid-area: brand;
+}
+.profile {
+    grid-area: profile;
+}
+nav {
+    grid-area: nav;
+    width: 100%;
+}
+.brand img {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+.brand h1 {
+    margin: 0;
+    color: var(--accent-dark);
+    font-size: 1.35rem;
+}
+.profile img {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--soft-accent);
+    border-radius: 50%;
+}
+.profile p {
+    margin: 0;
+    color: var(--muted);
+}
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+}
+nav li {
+    display: inline-block;
+}
+nav a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    transition: background 0.2s, color 0.2s;
+}
+nav a:hover, nav a:focus {
+    background: var(--soft-accent);
+    color: var(--accent-dark);
+    box-shadow: var(--tile-shadow);
+}
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: var(--space-lg) var(--space-sm);
+}
+main section {
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+.dashboard ol {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+}
+.dashboard li {
+    display: block;
+    padding: var(--space-md);
+    background: var(--surface);
+    border: none;
+    border-radius: 0.65rem;
+    color: var(--accent-dark);
+    font-weight: bold;
+    box-shadow: var(--tile-shadow);
+}
+.stat-label, .stat-value {
+    display: block;
+}
+.stat-label {
+    color: var(--muted);
+    font-weight: normal;
+}
+.stat-value {
+    font-size: 1.5rem;
+}
+fieldset {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+legend {
+    grid-column: span 1;
+    padding: 0 0.5rem;
+    color: var(--accent-dark);
+}
+label {
+    color: var(--muted);
+    font-weight: bold;
+}
+input, textarea, select {
+    margin: 0.2rem 0 0;
+    padding: 0.45rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    font-weight: normal;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+input[type="text"], input[type="date"], input[type="search"], textarea, select {
+    width: 100%;
+}
+input[type="checkbox"] {
+    margin-right: 0.4rem;
+}
+.form-field label {
+    display: block;
+}
+.form-description textarea {
+    height: 4rem;
+}
+.form-reminder {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.form-reminder input {
+    margin: 0;
+}
+.form-submit button {
+    width: 100%;
+}
+input:hover, textarea:hover, select:hover,
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: var(--tile-shadow);
+}
+button {
+    padding: 0.65rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: var(--tile-shadow);
+    transition: box-shadow 0.2s;
+}
+button:hover, button:focus {
+    box-shadow: 0 0.35rem 0.85rem rgba(0, 0, 0, 0.18);
+}
+.tasks table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+}
+.tasks {
+    padding: 0.25rem;
+}
+.tasks th, .tasks td {
+    padding: 0.15rem 0.1rem;
+    border: 1px solid var(--line);
+    font-size: 0.58rem;
+}
+.tasks th {
+    background: var(--surface);
+    color: var(--ink);
+}
+.tasks th:nth-child(1), .tasks td:nth-child(1) {
+    width: 13%;
+}
+.tasks td:nth-child(1) {
+    font-size: 0.52rem;
+}
+.tasks th:nth-child(2), .tasks td:nth-child(2) {
+    width: 22%;
+}
+.tasks th:nth-child(3), .tasks td:nth-child(3) {
+    width: 9%;
+}
+.tasks th:nth-child(4), .tasks td:nth-child(4) {
+    width: 10%;
+}
+.tasks th:nth-child(5), .tasks td:nth-child(5) {
+    width: 12%;
+}
+.tasks th:nth-child(6), .tasks td:nth-child(6) {
+    width: 15%;
+}
+.tasks th:nth-child(7), .tasks td:nth-child(7) {
+    width: 8%;
+}
+.tasks th:nth-child(8), .tasks td:nth-child(8) {
+    width: 11%;
+}
+.tasks tbody tr.completed {
+    background: var(--surface);
+    opacity: 0.7;
+}
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border: none;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--ink);
+}
+.badge-low, .badge-pending {
+    background: var(--surface);
+    box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.07);
+}
+.badge-medium, .badge-in-progress {
+    background: var(--surface);
+    box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.12);
+}
+.badge-high, .badge-completed {
+    background: var(--surface);
+    box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.17);
+}
+.badge-overdue {
+    background: var(--surface);
+    box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.22);
+}
+.tasks .badge {
+    padding: 0.05rem 0.1rem;
+    font-size: 0.45rem;
+}
+.task-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+.task-actions button {
+    margin: 0;
+    padding: 0.1rem;
+    font-size: 0.5rem;
+}
+.task-done input {
+    margin: 0;
+}
+.task-done label {
+    display: block;
+}
+.task-actions .btn-edit {
+    background: var(--surface);
+    box-shadow: 0 0.15rem 0.35rem rgba(0, 0, 0, 0.12);
+}
+.task-actions .btn-delete {
+    background: var(--surface);
+    box-shadow: 0 0.15rem 0.35rem rgba(0, 0, 0, 0.22);
+}
+.task-actions .btn-edit:hover, .task-actions .btn-edit:focus {
+    box-shadow: 0 0.25rem 0.55rem rgba(0, 0, 0, 0.2);
+}
+.task-actions .btn-delete:hover, .task-actions .btn-delete:focus {
+    box-shadow: 0 0.25rem 0.55rem rgba(0, 0, 0, 0.3);
+}
+caption {
+    padding-bottom: 1rem;
+    color: var(--ink);
+    font-size: 1.25rem;
+    text-align: left;
+}
+th, td {
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+}
+th {
+    background: var(--surface);
+    color: var(--accent-dark);
+    font-size: 0.9rem;
+}
+tbody tr:hover {
+    background: var(--surface);
+    box-shadow: inset 0 0.1rem 0.3rem rgba(0, 0, 0, 0.08);
+}
+td button {
+    margin: 0.15rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.85rem;
+}
+.categories article {
+    margin: 0;
+    padding: 1rem;
+    background: var(--surface);
+    border: none;
+    border-radius: 0.65rem;
+    box-shadow: var(--tile-shadow);
+}
+.categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+.categories article h3 {
+    margin-bottom: 0.4rem;
+    color: var(--accent-dark);
+}
+.categories article p {
+    margin: 0;
+    color: var(--muted);
+}
+.categories .category-personal {
+    box-shadow: 0 0.2rem 0.55rem rgba(0, 0, 0, 0.08);
+}
+.categories .category-work {
+    box-shadow: 0 0.2rem 0.55rem rgba(0, 0, 0, 0.1);
+}
+.categories .category-health {
+    box-shadow: 0 0.2rem 0.55rem rgba(0, 0, 0, 0.12);
+}
+.categories .category-education {
+    box-shadow: 0 0.2rem 0.55rem rgba(0, 0, 0, 0.14);
+}
+.categories .category-other {
+    box-shadow: 0 0.2rem 0.55rem rgba(0, 0, 0, 0.16);
+}
+.search-filter form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem;
+    max-width: 60rem;
+}
+.search-filter label {
+    width: 100%;
+}
+
+.search-filter select {
+    width: 100%;
+    margin: 0;
+}
+.search-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.search-entry input {
+    flex: 1;
+    margin: 0;
+}
+.filter-submit button {
+    width: 100%;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.5rem 5%;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 -0.2rem 0.65rem rgba(0, 0, 0, 0.08);
+}
+footer p {
+    margin: 0;
+}
+
+footer a {
+    color: var(--ink);
+}
+
+footer a:hover, footer a:focus {
+    color: var(--muted);
+}
+@media (min-width: 48rem) {
+    header {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "brand profile"
+            "nav nav";
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .dashboard, .categories, .search-filter {
+        grid-column: span 2;
+    }
+
+    .tasks {
+        grid-column: span 2;
+        padding: 1.25rem;
+    }
+
+    .dashboard ol {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    fieldset {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    legend, .form-description {
+        grid-column: span 2;
+    }
+
+    .form-reminder, .form-submit {
+        grid-column: span 1;
+    }
+
+    .tasks {
+        grid-column: span 2;
+    }
+
+    .tasks th, .tasks td {
+        padding: 0.45rem;
+        font-size: 0.75rem;
+    }
+
+    .tasks td:nth-child(1) {
+        font-size: 0.75rem;
+    }
+
+    .tasks .badge {
+        padding: 0.1rem 0.25rem;
+        font-size: 0.65rem;
+    }
+
+    .task-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .task-actions button {
+        flex: 1;
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories h2 {
+        grid-column: span 2;
+    }
+
+    .categories article {
+        margin: 0;
+    }
+
+    footer {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 1280px) {
+    header {
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas: "brand nav profile";
+    }
+
+    nav {
+        width: auto;
+    }
+
+    nav ul {
+        justify-content: flex-end;
+    }
+
+    .dashboard ol {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tasks {
+        grid-column: span 1;
+    }
+
+    .categories {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .categories h2 {
+        grid-column: span 4;
+    }
+}

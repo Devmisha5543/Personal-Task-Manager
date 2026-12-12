@@ -3,86 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
     <title>Task Manager</title>
 </head>
 <body>
     <header>
-        
-                <img src="assets/images/logo.png" width="100" height="100" alt="Logo">
-                <h1>Task Manager</h1>
-            
-                
-                <img src="assets//images/profile.jpeg" width="48" height="48" alt="profile pic">
-                <p>Random Person</p>
-           
+        <div class="brand">
+            <img src="assets/images/logo.png" width="100" height="100" alt="Logo">
+            <h1>Task Manager</h1>
+        </div>
+        <div class="profile">
+            <img src="assets//images/profile.jpeg" width="48" height="48" alt="profile pic">
+            <p>Random Person</p>
+        </div>
         
         <nav>
         
            <ul>
             <li><a href="#dashboard">Dashboard</a></li>
             <li><a href="#tasks">My Task</a></li>
-            <li><a href="#category">Categories</a></li>
+            <li><a href="#categories">Categories</a></li>
             <li><a href="#about">About</a></li>
            </ul> 
         </nav>
     </header>
     <main>
-        <section id="dashboard">
+        <section id="dashboard" class="dashboard">
             <h2>Dashboard Overview</h2>
             <ol>
-                <li>Total Tasks: 5</li>
-                <li>Completed Tasks: 3</li>
-                <li>Pending Tasks: 1</li>
-                <li>Overdue Tasks: 1</li>
+                <li><span class="stat-label">Total Tasks</span><span class="stat-value">5</span></li>
+                <li><span class="stat-label">Completed Tasks</span><span class="stat-value">3</span></li>
+                <li><span class="stat-label">Pending Tasks</span><span class="stat-value">1</span></li>
+                <li><span class="stat-label">Overdue Tasks</span><span class="stat-value">1</span></li>
             </ol>
         </section>
-        <section id="add-task">
-            
-       
+        <section id="add-task" class="add-task">
         <form>
             <fieldset>
             <legend><strong>Add New Task </strong></legend>
-            <label for="task">Task Title:</label>
-            <input type="text" id="task" name="task">
-            <br><br>
-            <label for="description">Description:</label>
-            <textarea  id="description" name="description"></textarea>
-            <br><br>
-            <label for="due-date">Due Date:</label>
-            <input type="date" id="due-date" name="due-date">  
-            <br><br>
-            <label for="priority">Priority:</label>
-            <select id="priority" name="priority">
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-            </select>
-
-            <label for="category">Category:</label>
-            <select id="category" name="category">
-                <option value="personal">Personal</option>
-                <option value="work">Work</option>
-                <option value="Health">Health</option>
-                <option value="education">Education</option>
-                <option value="other">Other</option>
-            </select>
-            <label for="status">Status:</label>
-            <select id="status" name="status">
-                <option value="pending">Pending</option>
-                <option value="completed">Completed</option>
-                <option value="in progress">In Progress</option>
-            </select>
-            <br><br>
-            <input type="checkbox" id="reminder" name="reminder">
-            <label for="reminder">Set Reminder</label>
-            <br><br>
-            <button type="submit">Submit Task</button>
+                <div class="form-field">
+                    <label for="task">Task Title:</label>
+                    <input type="text" id="task" name="task">
+                </div>
+                <div class="form-field form-description">
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="due-date">Due Date:</label>
+                    <input type="date" id="due-date" name="due-date">
+                </div>
+                <div class="form-field">
+                    <label for="priority">Priority:</label>
+                    <select id="priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="category">Category:</label>
+                    <select id="category" name="category">
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="Health">Health</option>
+                        <option value="education">Education</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="status">Status:</label>
+                    <select id="status" name="status">
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="in progress">In Progress</option>
+                    </select>
+                </div>
+                <div class="form-reminder">
+                    <input type="checkbox" id="reminder" name="reminder">
+                    <label for="reminder">Set Reminder</label>
+                </div>
+                <div class="form-submit">
+                    <button type="submit">Submit Task</button>
+                </div>
             </fieldset>
         </form>
-        
-        <br>
         </section>
-        <section id="tasks">
+        <section id="tasks" class="tasks">
             
             <br>
 
@@ -101,139 +108,115 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr class="completed">
                         <td>Start csec task1</td>
                         <td>Start working on the csec task given in session on to practice html </td>
                         <td>Dec 11, 2026</td>
-                        <td>High</td>
+                        <td><span class="badge badge-high">High</span></td>
                         <td>Personal</td>
-                        <td>Completed</td>
-                        <td>
-                            <input type="checkbox" checked>
-                            <label for="done">Done</label>
-                        </td>
-                        <td>
-                            <button type="button">Edit</button>
-                            <button type="button">Delete</button>
-                        </td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="task-done"><input type="checkbox" checked><label for="done">Done</label></td>
+                        <td><div class="task-actions"><button class="btn-edit" type="button">Edit</button><button class="btn-delete" type="button">Delete</button></div></td>
                     </tr>
-                    <tr>
+                    <tr class="completed">
                         <td>study romans chapter 6-9</td>
                         <td>study romnas for the upcoming bible study on Saturday(Sabbath)</td>
                         <td>Dec 12, 2026</td>
-                        <td>High</td>
+                        <td><span class="badge badge-high">High</span></td>
                         <td>Personal</td>
-                        <td>Completed</td>
-                        <td>
-                            <input type="checkbox" checked>
-                            <label for="done">Done</label>
-                        </td>
-                        <td>
-                            <button type="button">Edit</button>
-                            <button type="button">Delete</button>
-                        </td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="task-done"><input type="checkbox" checked><label for="done">Done</label></td>
+                        <td><div class="task-actions"><button class="btn-edit" type="button">Edit</button><button class="btn-delete" type="button">Delete</button></div></td>
                     </tr>
-                    <tr>
+                    <tr class="completed">
                         <td>Internship Projects</td>
                         <td>Start working on projects that solve real world problems and catch the eyes of the recuiters</td>
                         <td>Jan 1, 2027</td>
-                        <td>Medium</td>
+                        <td><span class="badge badge-medium">Medium</span></td>
                         <td>Work</td>
-                        <td>Completed</td>
-                        <td>
-                            <input type="checkbox" checked>
-                            <label for="done">Done</label>
-                        </td>
-                        <td>
-                            <button type="button">Edit</button>
-                            <button type="button">Delete</button>
-                        </td>
+                        <td><span class="badge badge-completed">Completed</span></td>
+                        <td class="task-done"><input type="checkbox" checked><label for="done">Done</label></td>
+                        <td><div class="task-actions"><button class="btn-edit" type="button">Edit</button><button class="btn-delete" type="button">Delete</button></div></td>
                     </tr>
                     <tr>
                         <td>Online Jobs</td>
                         <td>Get familiar with how online jobs work and start earnig some money nigga</td>
                         <td>Jan 2, 2026</td>
-                        <td>Medium</td>
+                        <td><span class="badge badge-medium">Medium</span></td>
                         <td>Work</td>
-                        <td>Overdue</td>
-                        <td>
-                            <input type="checkbox">
-                            <label for="done">Done</label>
-                        </td>
-                        <td>
-                            <button type="button">Edit</button>
-                            <button type="button">Delete</button>
-                        </td>
+                        <td><span class="badge badge-overdue">Overdue</span></td>
+                        <td class="task-done"><input type="checkbox"><label for="done">Done</label></td>
+                        <td><div class="task-actions"><button class="btn-edit" type="button">Edit</button><button class="btn-delete" type="button">Delete</button></div></td>
                     </tr>
                     <tr>
                         <td>Final Preparation</td>
                         <td>Start studying to get your grades up boy kalhone mebarerachn nw</td>
                         <td>Jan 3, 2027</td>
-                        <td>High</td>
+                        <td><span class="badge badge-high">High</span></td>
                         <td>Personal</td>
-                        <td>Pending</td>
-                        <td>
-                            <input type="checkbox">
-                            <label for="done">Done</label>
-                        </td>
-                        <td>
-                            <button type="button">Edit</button>
-                            <button type="button">Delete</button>
-                        </td>
+                        <td><span class="badge badge-pending">Pending</span></td>
+                        <td class="task-done"><input type="checkbox"><label for="done">Done</label></td>
+                        <td><div class="task-actions"><button class="btn-edit" type="button">Edit</button><button class="btn-delete" type="button">Delete</button></div></td>
                     </tr>
                 </tbody>
             </table>
         </section>
-        <section id="categories">
+        <section id="categories" class="categories">
             <h2>Task Categories</h2>
-            <article>
+            <article class="category-personal">
                 <h3>Personal</h3>
                 <p>Tasks related to personal life and activities. That is if u have one</p>
             </article>
-            <article>
+            <article class="category-work">
                 <h3>Work</h3>
                 <p>Work or profession related task.</p>
             </article>
-            <article>
+            <article class="category-health">
                 <h3>Health</h3>
                 <p>Tasks related to health and well-being.</p>
             </article>
-            <article>
+            <article class="category-education">
                 <h3>Education</h3>
                 <p>Tasks related to learning, studying, or educational activities.</p>
             </article>
-            <article>
+            <article class="category-other">
                 <h3>Other</h3>
                 <p>Any other tasks that do not fit into the above categories.</p>
             </article>
         </section>
-        <section id="search-filter">
+        <section id="search-filter" class="search-filter">
             <h2>Search and Filter</h2>
             <form>
-                <label for="search">Search Tasks:</label>
-                <input type="search" id="search" name="search">
-                <button type="submit">Search</button>
-                <br><br>
-                <label for="filter">Filter by Category:</label>
-                <select id="filter" name="filter">
-                    <option value="all">All</option>
-                    <option value="personal">Personal</option>
-                    <option value="work">Work</option>
-                    <option value="health">Health</option>
-                    <option value="education">Education</option>
-                    <option value="other">Other</option>
-                </select>
-                <label for="state">Filter by Status:</label>
-                <select id="state" name="status"> 
-                    <option value="all">All</option>
-                    <option value="pending">Pending</option>
-                    <option value="in progress">In Progress</option>
-                    <option value="completed">Completed</option>
-                    
-                    
-                </select>
-                <br><br>
-                <button type="submit">Filter</button>
+                <div class="search-field">
+                    <label for="search">Search Tasks:</label>
+                    <div class="search-entry">
+                        <input type="search" id="search" name="search">
+                        <button type="submit">Search</button>
+                    </div>
+                </div>
+                <div class="filter-field">
+                    <label for="filter">Filter by Category:</label>
+                    <select id="filter" name="filter">
+                        <option value="all">All</option>
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="health">Health</option>
+                        <option value="education">Education</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="state">Filter by Status:</label>
+                    <select id="state" name="status">
+                        <option value="all">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="in progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="filter-submit">
+                    <button type="submit">Filter</button>
+                </div>
             </form>
        </section>
     </main>
@@ -243,4 +226,4 @@
             <p>Developer: Wamisha Sahilu</p>
         </footer>
 </body>
-</html> 
+</html>
