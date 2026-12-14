@@ -5,11 +5,7 @@
     --ink: #000000;
     --muted: #333333;
     --surface: #ffffff;
-    --page: #ffffff;
     --line: #eeeeee;
-    --accent: #000000;
-    --accent-dark: #000000;
-    --soft-accent: #ffffff;
     --shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
     --tile-shadow: 0 0.2rem 0.65rem rgba(0, 0, 0, 0.09);
     --space-sm: 0.5rem;
@@ -24,7 +20,7 @@ html {
 }
 body {
     margin: 0;
-    background: var(--page);
+    background: var(--surface);
     color: var(--ink);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1rem;
@@ -41,11 +37,11 @@ h2 {
     font-size: 1.5rem;
 }
 a {
-    color: var(--accent-dark);
+    color: var(--ink);
     transition: color 0.2s;
 }
 a:hover, a:focus {
-    color: var(--accent);
+    color: var(--ink);
 }
 header {
     display: grid;
@@ -80,13 +76,13 @@ nav {
 }
 .brand h1 {
     margin: 0;
-    color: var(--accent-dark);
+    color: var(--ink);
     font-size: 1.35rem;
 }
 .profile img {
     width: 2.75rem;
     height: 2.75rem;
-    border: 2px solid var(--soft-accent);
+    border: 2px solid var(--surface);
     border-radius: 50%;
 }
 .profile p {
@@ -111,8 +107,8 @@ nav a {
     transition: background 0.2s, color 0.2s;
 }
 nav a:hover, nav a:focus {
-    background: var(--soft-accent);
-    color: var(--accent-dark);
+    background: var(--surface);
+    color: var(--ink);
     box-shadow: var(--tile-shadow);
 }
 main {
@@ -125,7 +121,6 @@ main section {
     min-width: 0;
     padding: 1.25rem;
     background: var(--surface);
-    border: none;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
 }
@@ -140,9 +135,8 @@ main section {
     display: block;
     padding: var(--space-md);
     background: var(--surface);
-    border: none;
     border-radius: 0.65rem;
-    color: var(--accent-dark);
+    color: var(--ink);
     font-weight: bold;
     box-shadow: var(--tile-shadow);
 }
@@ -166,9 +160,8 @@ fieldset {
     border-radius: var(--radius-md);
 }
 legend {
-    grid-column: span 1;
     padding: 0 0.5rem;
-    color: var(--accent-dark);
+    color: var(--ink);
 }
 label {
     color: var(--muted);
@@ -211,7 +204,7 @@ input[type="checkbox"] {
 }
 input:hover, textarea:hover, select:hover,
 input:focus, textarea:focus, select:focus {
-    border-color: var(--accent);
+    border-color: var(--ink);
     box-shadow: var(--tile-shadow);
 }
 button {
@@ -349,7 +342,7 @@ th, td {
 }
 th {
     background: var(--surface);
-    color: var(--accent-dark);
+    color: var(--ink);
     font-size: 0.9rem;
 }
 tbody tr:hover {
@@ -362,10 +355,8 @@ td button {
     font-size: 0.85rem;
 }
 .categories article {
-    margin: 0;
     padding: 1rem;
     background: var(--surface);
-    border: none;
     border-radius: 0.65rem;
     box-shadow: var(--tile-shadow);
 }
@@ -376,7 +367,7 @@ td button {
 }
 .categories article h3 {
     margin-bottom: 0.4rem;
-    color: var(--accent-dark);
+    color: var(--ink);
 }
 .categories article p {
     margin: 0;
@@ -406,7 +397,6 @@ td button {
 .search-filter label {
     width: 100%;
 }
-
 .search-filter select {
     width: 100%;
     margin: 0;
@@ -423,7 +413,6 @@ td button {
 .filter-submit button {
     width: 100%;
 }
-
 footer {
     display: flex;
     flex-direction: column;
@@ -436,11 +425,9 @@ footer {
 footer p {
     margin: 0;
 }
-
 footer a {
     color: var(--ink);
 }
-
 footer a:hover, footer a:focus {
     color: var(--muted);
 }
@@ -451,119 +438,111 @@ footer a:hover, footer a:focus {
             "brand profile"
             "nav nav";
     }
-
     nav {
         width: 100%;
     }
-
     main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
         padding-top: 2rem;
         padding-bottom: 2rem;
     }
-
     .dashboard, .categories, .search-filter {
         grid-column: span 2;
     }
-
     .tasks {
         grid-column: span 2;
         padding: 1.25rem;
     }
-
     .dashboard ol {
         grid-template-columns: repeat(2, 1fr);
     }
-
     fieldset {
         grid-template-columns: repeat(2, 1fr);
     }
-
     legend, .form-description {
         grid-column: span 2;
     }
-
     .form-reminder, .form-submit {
         grid-column: span 1;
     }
-
-    .tasks {
-        grid-column: span 2;
-    }
-
     .tasks th, .tasks td {
         padding: 0.45rem;
         font-size: 0.75rem;
     }
-
     .tasks td:nth-child(1) {
         font-size: 0.75rem;
     }
-
     .tasks .badge {
         padding: 0.1rem 0.25rem;
         font-size: 0.65rem;
     }
-
     .task-actions {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 0.25rem;
     }
-
     .task-actions button {
         flex: 1;
         padding: 0.3rem;
         font-size: 0.7rem;
     }
-
     .categories {
         grid-template-columns: repeat(2, 1fr);
     }
-
     .categories h2 {
         grid-column: span 2;
     }
-
-    .categories article {
-        margin: 0;
-    }
-
     footer {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
     }
 }
-
 @media (min-width: 1280px) {
     header {
         grid-template-columns: auto 1fr auto;
         grid-template-areas: "brand nav profile";
     }
-
     nav {
         width: auto;
     }
-
     nav ul {
         justify-content: flex-end;
     }
-
     .dashboard ol {
         grid-template-columns: repeat(4, 1fr);
     }
-
     .tasks {
         grid-column: span 1;
     }
-
     .categories {
         grid-template-columns: repeat(4, 1fr);
     }
-
     .categories h2 {
         grid-column: span 4;
     }
+}
+
+.dashboard li:hover,
+.categories article:hover,
+button:hover,
+button:focus,
+footer:hover {
+    background: #000;
+    color: #fff;
+}
+.dashboard li:hover *,
+.categories article:hover *,
+footer:hover * {
+    color: #fff;
+}
+footer:hover a,
+footer:hover a:hover,
+footer:hover a:focus {
+    color: #fff;
+}
+button:hover,
+button:focus {
+    border-color: #000;
 }
